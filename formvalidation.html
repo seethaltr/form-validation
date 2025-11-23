@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body { font-family: Arial;
+             padding: 20px; 
+            text-align: center;}
+        .error { color: rgb(223, 6, 6); font-size: 14px; }
+        input, textarea, select {
+            display: block;
+            margin-bottom: 10px;
+            padding: 6px;
+            width: 100%;
+            max-width: 400px;
+        }
+        input[type="radio"],input[type="checkbox"]{
+            display: inline-block;
+            width: 20px;
+        }
+        #myForm{
+            background:linear-gradient(rgb(149, 10, 236), pink);
+            padding: 50px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            margin: auto;
+
+        }
+    </style>
+</head>
+<body>
+
+<h2>Registration Form Validation</h2>
+
+<form id="myForm">
+
+    <!-- Name -->
+    <label>Full Name</label>
+    <input type="text" id="name">
+    <span class="error" id="nameError"></span><br>
+
+    <!-- Email -->
+    <label>Email</label>
+    <input type="email" id="email">
+    <span class="error" id="emailError"></span><br>
+
+    <!-- Phone -->
+    <label>Phone Number</label>
+    <input type="text" id="phone">
+    <span class="error" id="phoneError"></span><br>
+
+    <!-- Age -->
+    <label>Age</label>
+    <input type="number" id="age">
+    <span class="error" id="ageError"></span><br>
+
+    <!-- Gender -->
+    <label>Gender</label>
+    <input type="radio" name="gender" value="Male"> Male  
+    <input type="radio" name="gender" value="Female"> Female  <br>
+    <span class="error" id="genderError"></span> <br>
+
+    <!-- Address -->
+    <label>Address</label>
+    <textarea id="address"></textarea>
+    <span class="error" id="addressError"></span><br>
+
+    <!-- Interests -->
+    <label>Select Interests</label>
+    <input type="checkbox" name="interest" value="Coding"> Coding  
+    <input type="checkbox" name="interest" value="Music"> Music  
+    <input type="checkbox" name="interest" value="other"> other  
+    <input type="checkbox" name="interest" value="Sports"> Sports <br> 
+    <span class="error" id="interestError"></span><br>
+
+    <!-- Password -->
+    <label>Password</label>
+    <input type="password" id="password">
+    <span class="error" id="passwordError"></span><br>
+
+    <!-- Confirm Password -->
+    <label>Confirm Password</label>
+    <input type="password" id="confirmPassword">
+    <span class="error" id="confirmPasswordError"></span><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(sample) {
+    sample.preventDefault();  // stop form submission
+
+    let isValid = true;
+
+    // Clearing all errors first
+    document.querySelectorAll(".error").forEach(err => err.innerHTML = "");
+
+    // Name validation
+    const name = document.getElementById("name").value.trim();
+    if (name === "" || name.length < 3) {
+        document.getElementById("nameError").innerHTML = "Name must be at least 3 characters.";
+        isValid = false;
+    }
+
+    // Email validation
+    const email = document.getElementById("email").value.trim();
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email address.";
+        isValid = false;
+    }
+
+    // Phone validation
+    const phone = document.getElementById("phone").value.trim();
+    const phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").innerHTML = "Phone number must be 10 digits.";
+        isValid = false;
+    }
+
+    // Age validation
+    const age = document.getElementById("age").value;
+    if (age < 18 || age > 60) {
+        document.getElementById("ageError").innerHTML = "Age must be between 18 and 60.";
+        isValid = false;
+    }
+
+    // Gender validation
+    const gender = document.querySelector('input[name="gender"]:checked');
+    if (!gender) {
+        document.getElementById("genderError").innerHTML = "Please select your gender.";
+        isValid = false;
+    }
+
+    // Address validation
+    const address = document.getElementById("address").value.trim();
+    if (address.length < 10) {
+        document.getElementById("addressError").innerHTML = "Address must contain at least 10 characters.";
+        isValid = false;
+    }
+
+    // Interests validation
+    const interests = document.querySelectorAll('input[name="interest"]:checked');
+    if (interests.length === 0) {
+        document.getElementById("interestError").innerHTML = "Select at least one interest.";
+        isValid = false;
+    }
+
+    // Password validation
+    const password = document.getElementById("password").value;
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters.";
+        isValid = false;
+    }
+
+    // Confirm Password
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match.";
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert("Form submitted successfully!");
+    }
+});
+</script>
+
+</body>
+</html>
